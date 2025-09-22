@@ -49,6 +49,11 @@ function App() {
 
   function handleAddNew() {
     console.log("add new clicked");
+    const newListItems = [...listItems, { id: 100, name: "" }];
+    console.log(newListItems);
+    setListItems(newListItems);
+    //last added item will have empty name so showing edit input for last added item
+    setEditItemIndex(newListItems.length - 1);
   }
   return (
     <>
