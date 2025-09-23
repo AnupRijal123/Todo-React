@@ -19,7 +19,6 @@ function App() {
       isChecked: false,
     },
   ]);
-  console.log(listItems);
 
   const [editItemIndex, setEditItemIndex] = useState(null);
   const [editItemName, setEditItemName] = useState(null);
@@ -36,7 +35,7 @@ function App() {
 
   function handleSaveEdit(value) {
     //putting new name for selected index
-    listItems[value].name = editItemName;
+    listItems[value].name = editItemName === null ? "" : editItemName;
     //setting new array after editing name
     setListItems(listItems);
     //clearing edit item index
@@ -44,7 +43,6 @@ function App() {
   }
 
   function handleDelete(value) {
-    console.log("delete clicked", value);
     const filteredListItems = listItems.filter((item, index) => {
       return index !== value;
     });
@@ -52,13 +50,11 @@ function App() {
   }
 
   function handleAddNew() {
-    console.log("add new clicked");
     setEditItemName(null);
     const newListItems = [
       ...listItems,
-      { id: listItems.length + 1, name: "", isChecked: false },
+      { id: listItems.length + 1, name: "sss", isChecked: false },
     ];
-    console.log(newListItems);
     setListItems(newListItems);
     //last added item will have empty name so showing edit input for last added item
     setEditItemIndex(newListItems.length - 1);
@@ -69,7 +65,6 @@ function App() {
   }
 
   function handleItemCheck(value1, value2) {
-    console.log(value1, value2);
     //changing isChecked value of original array
     listItems[value1].isChecked = value2;
     //now setting this new changed array
@@ -93,7 +88,6 @@ function App() {
               <input
                 type="checkbox"
                 onChange={(event) => {
-                  // console.log(event.target.checked);
                   handleItemCheck(index, event.target.checked);
                 }}
               />
