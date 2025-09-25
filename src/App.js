@@ -53,7 +53,7 @@ function App() {
     setEditItemName(null);
     const newListItems = [
       ...listItems,
-      { id: listItems.length + 1, name: "sss", isChecked: false },
+      { id: listItems.length + 1, name: "", isChecked: false },
     ];
     setListItems(newListItems);
     //last added item will have empty name so showing edit input for last added item
