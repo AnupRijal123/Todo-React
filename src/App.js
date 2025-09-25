@@ -6,14 +6,17 @@ function App() {
     {
       id: 1,
       name: "make breakfast",
+      isChecked: false,
     },
     {
       id: 2,
       name: "go to office",
+      isChecked: false,
     },
     {
       id: 3,
       name: "do work",
+      isChecked: false,
     },
   ]);
 
@@ -32,7 +35,7 @@ function App() {
 
   function handleSaveEdit(value) {
     //putting new name for selected index
-    listItems[value].name = editItemName;
+    listItems[value].name = editItemName === null ? "" : editItemName;
     //setting new array after editing name
     setListItems(listItems);
     //clearing edit item index
@@ -40,7 +43,6 @@ function App() {
   }
 
   function handleDelete(value) {
-    console.log("delete clicked", value);
     const filteredListItems = listItems.filter((item, index) => {
       return index !== value;
     });
@@ -48,22 +50,56 @@ function App() {
   }
 
   function handleAddNew() {
-    console.log("add new clicked");
+    setEditItemName(null);
+    const newListItems = [
+      ...listItems,
+      { id: listItems.length + 1, name: "", isChecked: false },
+    ];
+    setListItems(newListItems);
+    //last added item will have empty name so showing edit input for last added item
+    setEditItemIndex(newListItems.length - 1);
   }
+
+  function handleClearList() {
+    setListItems([]);
+  }
+
+  function handleItemCheck(value1, value2) {
+    //changing isChecked value of original array
+    listItems[value1].isChecked = value2;
+    //now setting this new changed array
+    setListItems([...listItems]);
+  }
+
   return (
     <>
       <h1>TODO LIST</h1>
-      <h1>{editItemIndex}</h1>
+
+      {listItems.length !== 0 && (
+        <button style={{ marginLeft: "40px" }} onClick={handleClearList}>
+          clear list
+        </button>
+      )}
 
       <ul>
         {listItems.map((item, index) => (
           <div key={index} className="row d-flex">
             <div className="d-flex">
-              <input type="checkbox" />
-              {index}
+              <input
+                type="checkbox"
+                onChange={(event) => {
+                  handleItemCheck(index, event.target.checked);
+                }}
+              />
 
               {index !== editItemIndex ? (
-                <p>{item.name}</p>
+                <p
+                  className={
+                    item.isChecked === true ? "green-text" : "black-text "
+                  }
+                >
+                  {item.name}
+                </p>
               ) : (
                 <input
                   type="text"
